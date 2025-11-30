@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>History AI – Privacy Policy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Privacy Policy for the History AI Chrome extension – learn how your data is handled, stored, and protected."
+  />
+  <style>
+    :root {
+      --primary: #0061ff;
+      --primary-dark: #004bcc;
+      --bg: #020617;
+      --bg-card: #020617;
+      --border: #1e293b;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #0b1120 0, #020617 45%, #000 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(30, 64, 175, 0.6);
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 20% 0, #4ade80 0, #22c55e 14%, transparent 36%),
+        radial-gradient(circle at 80% 100%, #38bdf8 0, #0ea5e9 24%, #1d4ed8 60%);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: 28% 18%;
+      border-radius: 999px;
+      border: 2px solid rgba(248, 250, 252, 0.9);
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(-18deg);
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      color: #cbd5f5;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .nav-links a:hover {
+      background: rgba(55, 65, 81, 0.75);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.4), transparent 60%),
+        radial-gradient(circle at bottom, rgba(22, 163, 74, 0.4), transparent 60%),
+        var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 20px 24px;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .badge.green {
+      border-color: rgba(34, 197, 94, 0.7);
+      background: rgba(22, 163, 74, 0.24);
+      color: #bbf7d0;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e5e7eb;
+      margin: 4px 0 8px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 4px 0 10px;
+    }
+
+    li {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e5e7eb;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 0.8rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .section-note {
+      padding: 10px 10px 11px;
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid #020617;
+      background: #020617;
+      color: #9ca3af;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <span>History AI</span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">← Back to Home</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page">
+      <article class="card">
+        <header>
+          <h1>Privacy Policy</h1>
+          <p class="subtitle">
+            This Privacy Policy explains how the History AI Chrome extension (“History AI”,
+            “we”, “our”, or “us”) accesses, uses, and protects your information.
+          </p>
+          <div class="meta">
+            Effective date: <span id="effective-date">2025-01-01</span>
+          </div>
+          <div class="badge-row">
+            <div class="badge green">No external servers</div>
+            <div class="badge">On-device AI processing</div>
+            <div class="badge">Designed for privacy-conscious users</div>
+          </div>
+        </header>
+
+        <section>
+          <h2>1. Overview</h2>
+          <p>
+            History AI is a browser extension that allows you to search your
+            Chrome browsing history using natural language, powered by Chrome’s
+            built-in on-device AI capabilities. The core design principle of
+            History AI is privacy: your browsing history is processed locally
+            on your device and is not transmitted to any external servers.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Data We Access</h2>
+          <p>
+            History AI requires certain browser permissions to provide its
+            functionality. These permissions allow the extension to access
+            limited categories of data locally in your browser environment.
+          </p>
+
+          <h3>2.1 Browsing history</h3>
+          <p>
+            With the <code>history</code> permission, History AI can read your
+            Chrome browsing history for the sole purpose of enabling
+            natural-language search over sites you have previously visited.
+          </p>
+          <ul>
+            <li>History data is accessed locally within your browser.</li>
+            <li>History data is <strong>not</strong> transmitted to external servers or third parties.</li>
+            <li>History AI does not create user profiles beyond what is needed for search functionality.</li>
+          </ul>
+
+          <h3>2.2 Extension settings and local configuration</h3>
+          <p>
+            The <code>storage</code> permission is used to save and retrieve
+            extension-specific configuration, such as:
+          </p>
+          <ul>
+            <li>User interface preferences and options.</li>
+            <li>Feature toggles and technical settings.</li>
+            <li>Internal state required to manage indexing or test data.</li>
+          </ul>
+          <p>
+            This information is stored locally in Chrome’s extension storage
+            and is not shared with external services.
+          </p>
+
+          <h3>2.3 Tab information</h3>
+          <p>
+            The <code>tabs</code> permission allows History AI to access
+            limited information about your open tabs (e.g., URL and title) when
+            required for features such as context-aware search or user
+            interface behavior.
+          </p>
+          <p>
+            Tab information is used only to improve your experience within the
+            extension and is never sent outside your browser.
+          </p>
+
+          <h3>2.4 Notifications</h3>
+          <p>
+            The <code>notifications</code> permission is used to display
+            optional browser notifications, such as status messages related to
+            indexing, scanning, or data operations within the extension.
+          </p>
+
+          <div class="section-note">
+            <strong>Host permissions and content scripts:</strong>
+            History AI may require host permissions (e.g., <code>&lt;all_urls&gt;</code>)
+            to run content scripts on pages you visit when needed for better
+            context or content extraction. Any such processing is performed
+            locally and is not transmitted to external servers.
+          </div>
+        </section>
+
+        <section>
+          <h2>3. How Your Data Is Processed</h2>
+          <h3>3.1 On-device AI processing</h3>
+          <p>
+            History AI uses Chrome’s built-in, on-device AI features to
+            interpret your natural-language queries and match them with entries
+            from your browsing history. All AI processing is executed within
+            your browser environment.
+          </p>
+          <ul>
+            <li>No browsing history is sent to remote AI services.</li>
+            <li>No third-party APIs are used to analyze your personal data.</li>
+            <li>Processing is limited to what is necessary to provide search functionality.</li>
+          </ul>
+
+          <h3>3.2 No user accounts, no tracking</h3>
+          <p>
+            History AI does not require you to create an account or log in.
+            The extension does not:
+          </p>
+          <ul>
+            <li>Track you across websites for advertising or analytics purposes.</li>
+            <li>Use third-party tracking scripts or beacons.</li>
+            <li>Sell, rent, or otherwise monetize your personal data.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Data Sharing and Third Parties</h2>
+          <p>
+            History AI does not share your browsing history, tabs, or any other
+            personal data with third parties.
+          </p>
+          <ul>
+            <li>No cloud storage is used for your data.</li>
+            <li>No external analytics providers are integrated.</li>
+            <li>No advertising networks receive your data through this extension.</li>
+          </ul>
+          <p>
+            The only data handling occurs locally within your browser,
+            controlled by Chrome’s extension framework and your personal system
+            configuration.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Data Retention and Deletion</h2>
+          <h3>5.1 Browsing history</h3>
+          <p>
+            History AI uses your existing Chrome browsing history. The
+            extension does not maintain a separate remote copy of your history.
+            When you clear your browsing history in Chrome, that data is no
+            longer available to History AI.
+          </p>
+
+          <h3>5.2 Extension data</h3>
+          <p>
+            Configuration data stored by History AI (e.g., settings) resides in
+            Chrome’s local extension storage. You may:
+          </p>
+          <ul>
+            <li>Reset or modify extension settings via the extension’s options page.</li>
+            <li>Remove the extension, which instructs Chrome to delete its associated stored data.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>6. Security</h2>
+          <p>
+            Because History AI processes your data locally and does not
+            transmit it to external servers, the primary security protections
+            are provided by Chrome and your operating system.
+          </p>
+          <p>
+            You are encouraged to:
+          </p>
+          <ul>
+            <li>Keep Chrome and your operating system up to date.</li>
+            <li>Use a secure device and user account.</li>
+            <li>Review your installed extensions periodically.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>7. Children’s Privacy</h2>
+          <p>
+            History AI is intended for general use by adults and is not
+            specifically directed at children. It does not knowingly collect or
+            process personal information from children. If you believe that
+            data from a child has been processed via this extension in a way
+            that concerns you, please contact us using the email address below.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time to reflect
+            changes in the extension’s functionality, the browser platform, or
+            applicable legal requirements. When changes are made, the
+            “Effective date” at the top of this page will be updated.
+          </p>
+          <p>
+            Continued use of History AI after a revised policy is posted will
+            indicate your acceptance of the updated terms.
+          </p>
+        </section>
+
+        <section>
+          <h2>9. Contact & Support</h2>
+          <p>
+            If you have any questions about this Privacy Policy, how History AI
+            handles your data, or if you would like to report a security or
+            privacy concern, please contact:
+          </p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:Sujith8115@gmail.com">Sujith8115@gmail.com</a>
+          </p>
+          <p>
+            We aim to respond to reasonable privacy and security-related
+            requests in a timely manner.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> History AI. All rights reserved.</span>
+      <span>
+        <a href="index.html">Home</a> ·
+        <a href="mailto:Sujith8115@gmail.com">Support</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
