@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>History AI – Search Your Browsing History with On-Device AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="History AI is a Chrome extension that lets you search your browsing history using natural language, powered by Chrome's on-device AI."
+  />
+  <style>
+    :root {
+      --primary: #0061ff;
+      --primary-dark: #004bcc;
+      --accent: #009673;
+      --bg: #0b1020;
+      --bg-light: #f5f7fc;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.7),
+        rgba(15, 23, 42, 0.9)
+      );
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0, #4ade80 0, #22c55e 16%, transparent 36%),
+        radial-gradient(circle at 80% 100%, #38bdf8 0, #0ea5e9 28%, #1d4ed8 60%);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: 30% 18%;
+      border-radius: 999px;
+      border: 2px solid rgba(248, 250, 252, 0.9);
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(-18deg);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1);
+    }
+
+    .brand-text {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      color: #e5e7eb;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #cbd5f5;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .nav-links a:hover {
+      background: rgba(148, 163, 184, 0.18);
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      padding: 7px 14px;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      background: radial-gradient(circle at 0 0, #4f46e5 0, #1d4ed8 40%, #0f172a 100%);
+      color: #eff6ff !important;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
+    }
+    .nav-cta:hover {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      text-decoration: none;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 24px;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 3fr);
+      color: #e5e7eb;
+    }
+
+    @media (min-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+        align-items: center;
+      }
+    }
+
+    .hero-badge {
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .hero-badge span {
+      display: inline-flex;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw + 1.5rem, 3rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #93c5fd, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #cbd5f5;
+      max-width: 520px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #eff6ff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.55);
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6366f1, #2563eb);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.6);
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost:hover {
+      background: rgba(30, 64, 175, 0.6);
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(21, 128, 61, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+      font-size: 0.75rem;
+    }
+
+    .hero-visual {
+      background: radial-gradient(circle at top, rgba(96, 165, 250, 0.4), transparent 60%),
+        radial-gradient(circle at bottom, rgba(16, 185, 129, 0.35), transparent 60%);
+      padding: 1px;
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-visual-inner {
+      background: radial-gradient(circle at top left, #020617, #020617 35%, #020617 100%);
+      border-radius: 24px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .window-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4b5563;
+    }
+
+    .search-card {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 10px 10px 12px;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input-pill {
+      border-radius: 999px;
+      padding: 8px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .search-input-pill span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+    }
+
+    .search-input-pill small {
+      color: #9ca3af;
+      margin-left: auto;
+      font-size: 0.7rem;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .result-item {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 60%);
+    }
+
+    .result-title {
+      color: #e5e7eb;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .result-url {
+      color: #60a5fa;
+      font-size: 0.72rem;
+    }
+
+    .result-meta {
+      margin-top: 3px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+      color: #e5e7eb;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .trust-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      background: rgba(22, 163, 74, 0.16);
+      color: #bbf7d0;
+      font-size: 0.7rem;
+    }
+
+    .content-section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 20px 40px;
+      color: #e5e7eb;
+    }
+
+    .section-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 20px 55px rgba(15, 23, 42, 0.8);
+      padding: 20px 20px 22px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 800px) {
+      .section-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .feature-item {
+      padding: 10px 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 60%);
+      font-size: 0.85rem;
+    }
+
+    .feature-item h3 {
+      margin: 0 0 5px;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .feature-item p {
+      margin: 0;
+      color: #cbd5f5;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .faq {
+      margin-top: 22px;
+      border-top: 1px dashed rgba(75, 85, 99, 0.9);
+      padding-top: 18px;
+    }
+
+    .faq h2 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #e5e7eb;
+    }
+
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 1);
+      background: #020617;
+      color: #9ca3af;
+    }
+
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div class="brand-text">History AI</div>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">
+          Add to Chrome
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span></span>
+          Private by design · On-device AI
+        </div>
+        <h1 class="hero-title">
+          Talk to your <span>browsing history</span>.
+        </h1>
+        <p class="hero-subtitle">
+          History AI lets you search your Chrome browsing history in plain language —
+          “the AI article I read about Chrome extensions yesterday” — and instantly
+          find the page, powered entirely by Chrome’s built-in on-device AI.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn-primary"
+            href="https://chromewebstore.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ➕ Add History AI to Chrome
+          </a>
+          <a class="btn-ghost" href="privacy_policy.html">
+            🔒 View Privacy Policy
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="hero-meta-badge">No external servers</span>
+          <span>Runs locally in your browser</span>
+          <span>Uses Chrome’s built-in AI capabilities</span>
+        </div>
+      </div>
+
+      <aside class="hero-visual" aria-hidden="true">
+        <div class="hero-visual-inner">
+          <div class="window-bar">
+            <div class="window-dots">
+              <div class="window-dot"></div>
+              <div class="window-dot"></div>
+              <div class="window-dot"></div>
+            </div>
+            <span>History AI · Search</span>
+            <span>⋮</span>
+          </div>
+
+          <div class="search-card">
+            <div class="search-input-pill">
+              <span class="icon">⌕</span>
+              <span>“show me that Chrome AI blog I opened last night”</span>
+              <small>Enter ↵</small>
+            </div>
+
+            <div class="results-list">
+              <div class="result-item">
+                <div class="result-title">Using Chrome Built-in AI for History Search</div>
+                <div class="result-url">https://developer.chrome.com/...</div>
+                <div class="result-meta">
+                  <span>Visited · Yesterday</span>
+                  <span>Score · 98%</span>
+                </div>
+              </div>
+              <div class="result-item">
+                <div class="result-title">Designing Better Extensions with Gemini Nano</div>
+                <div class="result-url">https://ai.chrome.com/...</div>
+                <div class="result-meta">
+                  <span>Visited · 3 days ago</span>
+                  <span>Score · 92%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pill-row">
+              <div class="pill">Natural language</div>
+              <div class="pill">On-device processing</div>
+              <div class="pill">No external servers</div>
+            </div>
+
+            <div class="trust-row">
+              <span>Indexing your history locally…</span>
+              <span class="trust-badge">History never leaves your device</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="content-section">
+      <div class="section-card">
+        <h2 class="section-title">Why History AI?</h2>
+        <div class="section-grid">
+          <div class="feature-item">
+            <h3>Natural language search</h3>
+            <p>
+              Stop guessing exact keywords or page titles. Describe what you
+              remember — topic, time, purpose — and History AI finds your past
+              pages intelligently.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3>On-device AI only</h3>
+            <p>
+              All processing uses Chrome’s built-in AI model directly in your
+              browser. Your browsing history never leaves your device, and no
+              external servers are involved.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3>Modern, focused UI</h3>
+            <p>
+              A clean, card-based popup and organized settings page make it easy
+              to search, review, and manage how the extension works — without
+              clutter.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3>Works across your history</h3>
+            <p>
+              With the required <em>history</em> permission, History AI can search
+              across your browsing past, not just the current tab, to give you
+              accurate and relevant results.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3>Respectful permissions</h3>
+            <p>
+              The extension requests only the permissions it needs for core
+              features: history search, saving configuration, accessing tabs for
+              context, and optional notifications.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <h3>Configurable & transparent</h3>
+            <p>
+              Use the settings page to tune how indexing and scanning behave,
+              manage test data, and view statistics. You stay in control of how
+              your history is used.
+            </p>
+          </div>
+        </div>
+
+        <div id="faq" class="faq">
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <strong>Is my browsing history uploaded anywhere?</strong>
+            <span>
+              No. All analysis happens locally in Chrome using its built-in AI
+              capabilities. The extension does not send history to any external
+              server or analytics platform.
+            </span>
+          </div>
+
+          <div class="faq-item">
+            <strong>What permissions does the extension require?</strong>
+            <span>
+              History AI uses the <code>history</code>, <code>storage</code>,
+              <code>tabs</code>, and <code>notifications</code> permissions, as
+              well as host permissions to run its content scripts where needed
+              for improved search context.
+            </span>
+          </div>
+
+          <div class="faq-item">
+            <strong>Can I delete my data?</strong>
+            <span>
+              Yes. When you clear your browsing history in Chrome, it is no
+              longer available to History AI. You can also clear or reset any
+              configuration data stored by the extension via Chrome’s
+              extension settings.
+            </span>
+          </div>
+
+          <div class="faq-item">
+            <strong>How can I get help or report an issue?</strong>
+            <span>
+              You can reach the developer at
+              <a href="mailto:Sujith8115@gmail.com">Sujith8115@gmail.com</a> for
+              support, feedback, or bug reports.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> History AI. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="privacy_policy.html">Privacy Policy</a>
+        <a href="mailto:Sujith8115@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
